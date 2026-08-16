@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banco Simple</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Login -->
+        <div id="login-section" class="section active">
+            <div class="container">
+                <h1>🏦 Banco Simple</h1>
+                <h2>Iniciar Sesión</h2>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label>Usuario:</label>
+                        <input type="text" id="username" value="admin" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Contraseña:</label>
+                        <input type="password" id="password" value="admin123" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Ingresar</button>
+
+                    <!-- En la sección de login, después del botón -->
+                    <div style="margin-top: 15px; text-align: center;">
+                        <a href="#" id="go-to-register" style="color: #1a73e8; text-decoration: none;">¿No tienes cuenta? Regístrate</a>
+                    </div>
+                    <div id="login-error" class="error-msg"></div>
+
+                </form>
+                <div id="login-error" class="error-msg"></div>
+            </div>
+        </div>
+
+        <!-- Register -->
+        <div id="register-section" class="section">
+            <div class="container">
+                <h1>🏦 Banco Simple</h1>
+                <h2>Crear Nueva Cuenta</h2>
+                <form id="register-form">
+                    <div class="form-group">
+                        <label>Usuario:</label>
+                        <input type="text" id="reg-username" required minlength="3">
+                        <small style="color:#999;">Mínimo 3 caracteres</small>
+                    </div>
+                    <div class="form-group">
+                        <label>Contraseña:</label>
+                        <input type="password" id="reg-password" required minlength="4">
+                        <small style="color:#999;">Mínimo 4 caracteres</small>
+                    </div>
+                    <div class="form-group">
+                        <label>Monto Inicial:</label>
+                        <input type="number" id="reg-balance" step="0.01" value="1000.00" required>
+                        <small style="color:#999;">Monto con el que iniciarás tu cuenta</small>
+                    </div>
+                    <button type="submit" class="btn-primary">Crear Cuenta</button>
+                    <div style="margin-top: 15px; text-align: center;">
+                        <a href="#" id="go-to-login" style="color: #1a73e8; text-decoration: none;">¿Ya tienes cuenta? Inicia sesión</a>
+                    </div>
+                </form>
+                <div id="register-message" class="message"></div>
+            </div>
+        </div>
+
+        <!-- Dashboard -->
+        <div id="dashboard-section" class="section">
+            <div class="container">
+                <div class="header">
+                    <h1>🏦 Banco Simple</h1>
+                    <button id="logout-btn" class="btn-secondary">Cerrar Sesión</button>
+                </div>
+                
+                <div class="dashboard-grid">
+                    <!-- Saldo -->
+                    <div class="card">
+                        <h3>💰 Saldo Actual</h3>
+                        <div id="balance" class="balance">$0.00</div>
+                        <div class="account-info">
+                            <span>Cuenta: <strong id="account-number">---</strong></span>
+                        </div>
+                    </div>
+
+                    <!-- Transferencia -->
+                    <div class="card">
+                        <h3>🔄 Transferir</h3>
+                        <form id="transfer-form">
+                            <div class="form-group">
+                                <label>Cuenta destino:</label>
+                                <input type="text" id="to-account" placeholder="Ej: ACC002" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Monto:</label>
+                                <input type="number" id="amount-transfer" step="0.01" required>
+                            </div>
+                            <button type="submit" class="btn-primary">Transferir</button>
+                        </form>
+                        <div id="transfer-message" class="message"></div>
+                    </div>
+
+                    <!-- Compras -->
+                    <div class="card full-width">
+                        <h3>🛒 Mis Compras</h3>
+                        <div id="purchases-list">
+                            <p class="loading">Cargando compras...</p>
+                        </div>
+                    </div>
+
+                    <!-- Transacciones -->
+                    <div class="card full-width">
+                        <h3>📋 Historial de Movimientos</h3>
+                        <div id="transactions-list">
+                            <p class="loading">Cargando transacciones...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

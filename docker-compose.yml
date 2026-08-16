@@ -1,0 +1,53 @@
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: banco_db
+    environment:
+      POSTGRES_DB: bank
+      POSTGRES_USER: bankuser
+      POSTGRES_PASSWORD: securepass
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - bank_network
+    restart: always
+
+  backend:
+    build: ./backend
+    container_name: banco_backend
+    ports:
+      - "5200:5000"  # Cambiado: host:5200 -> contenedor:5000
+    environment:
+      DB_HOST: db
+      DB_NAME: bank
+      DB_USER: bankuser
+      DB_PASSWORD: securepass
+      SECRET_KEY: mi_clave_secreta_123
+    depends_on:
+      - db
+    volumes:
+      - ./backend:/app
+    networks:
+      - bank_network
+    restart: always
+
+  frontend:
+    build: ./frontend
+    container_name: banco_frontend
+    ports:
+      - "28080:80"
+    depends_on:
+      - backend
+    networks:
+      - bank_network
+    restart: always
+
+volumes:
+  postgres_data:
+
+networks:
+  bank_network:
+    driver: bridge
