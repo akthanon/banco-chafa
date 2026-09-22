@@ -1,25 +1,25 @@
-# Banco Simple - Aplicación Bancaria Mínima
+# Simple Bank - Minimal Banking Application
 
-## Características
-- Consulta de saldo
-- Transferencias entre cuentas
-- API para autorización de compras
-- Interfaz web simple
+## Features
+- It's called Banco Chafa
+- Balance inquiry
+- Transfers between accounts
+- API for purchase authorization
+- Simple web interface
 
-## Cómo ejecutar
+## How to run
 ```bash
 docker-compose up -d
 
 
-## Accesos
+## Access
 
-- Frontend: [http://localhost:8080](http://localhost:8080/)
+- Frontend: [http://localhost:8080](http://localhost:8080/)
     
-- API: [http://localhost:5000/api](http://localhost:5000/api)
+- API: [http://localhost:5000/api](http://localhost:5000/api)
 
-## Credenciales
+## Credentials
 
-- Usuario: admin
+- Username: admin
     
-- Contraseña: admin123
-
+- Password: admin123
